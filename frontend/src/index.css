@@ -1,0 +1,94 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-surface text-gray-100 font-sans antialiased;
+    background: #0f0f1a;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: #1e1e2e; }
+  ::-webkit-scrollbar-thumb { @apply bg-surface-border rounded-full; }
+}
+
+@layer components {
+  .card {
+    @apply bg-surface-card border border-surface-border rounded-2xl p-6 shadow-xl;
+  }
+  .btn-primary {
+    @apply bg-primary hover:bg-primary-dark text-white font-semibold px-4 py-2 
+           rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]
+           flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-danger {
+    @apply bg-danger hover:bg-danger-dark text-white font-semibold px-4 py-2 
+           rounded-xl transition-all duration-200 hover:scale-[1.02] active:scale-[0.98]
+           flex items-center gap-2;
+  }
+  .btn-ghost {
+    @apply bg-transparent hover:bg-surface-border text-gray-300 hover:text-white 
+           font-medium px-4 py-2 rounded-xl transition-all duration-200 flex items-center gap-2;
+  }
+  .badge-high   { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-red-900/60 text-red-300 border border-red-700; }
+  .badge-medium { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-yellow-900/60 text-yellow-300 border border-yellow-700; }
+  .badge-low    { @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-green-900/60 text-green-300 border border-green-700; }
+  .input {
+    @apply bg-surface border border-surface-border rounded-xl px-4 py-2.5 text-gray-100 
+           placeholder-gray-500 outline-none focus:border-primary focus:ring-1 focus:ring-primary
+           transition-all duration-200 w-full;
+  }
+  .stat-card {
+    @apply card flex flex-col gap-2 hover:border-primary/50 transition-colors duration-300 cursor-default;
+  }
+  .nav-link {
+    @apply flex items-center gap-3 px-4 py-3 rounded-xl text-gray-400 hover:text-white
+           hover:bg-surface-border transition-all duration-200 font-medium;
+  }
+  .nav-link.active {
+    @apply bg-primary/20 text-primary-light border border-primary/30;
+  }
+}
+
+/* Risk score gradient ring */
+.risk-ring-high   { box-shadow: 0 0 0 3px rgba(239,68,68,0.4); }
+.risk-ring-medium { box-shadow: 0 0 0 3px rgba(245,158,11,0.4); }
+.risk-ring-low    { box-shadow: 0 0 0 3px rgba(16,185,129,0.4); }
+
+/* Glassmorphism */
+.glass {
+  background: rgba(255,255,255,0.05);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+/* Gradient text */
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gradient bg */
+.gradient-hero {
+  background: linear-gradient(135deg, #0f0f1a 0%, #1a0a2e 50%, #0a1628 100%);
+}
+
+/* Shimmer loading */
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+.shimmer {
+  background: linear-gradient(90deg, #2a2a3f 25%, #3f3f5c 50%, #2a2a3f 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Chart tooltip */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: #2a2a3f !important;
+  border: 1px solid #3f3f5c !important;
+  border-radius: 12px !important;
+  color: #e5e7eb !important;
+}
