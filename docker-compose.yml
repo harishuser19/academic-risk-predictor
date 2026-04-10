@@ -1,0 +1,41 @@
+version: '3.8'
+
+services:
+  backend:
+    build: ./backend
+    container_name: academiQ-backend
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=sqlite:///./academic_risk.db
+      - SECRET_KEY=supersecretkey-change-in-production
+      - RISK_THRESHOLD_HIGH=70
+      - RISK_THRESHOLD_MEDIUM=40
+    volumes:
+      - backend_data:/app/data
+    networks:
+      - academiQ-net
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build: ./frontend
+    container_name: academiQ-frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+    networks:
+      - academiQ-net
+    restart: unless-stopped
+
+volumes:
+  backend_data:
+
+networks:
+  academiQ-net:
+    driver: bridge
